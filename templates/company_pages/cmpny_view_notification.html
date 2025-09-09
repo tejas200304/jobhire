@@ -1,0 +1,91 @@
+{% include 'company_pages/cmpny_header.html' %}
+
+<br><br><br>
+
+<br><br><br>
+    <style>
+        body {
+           
+                background: url('static/assets/img/110.jpg');
+                background-repeat: no-repeat;
+                background-size: cover;
+            
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .notification-container {
+            width: 50%;
+            margin: 30px auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .notification {
+            display: flex;
+            padding: 16px;
+            background-color: #fff;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .notification-icon {
+            margin-right: 10px;
+            font-size: 20px;
+            color: #007bff;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification h5 {
+            margin: 0;
+            color: #007bff;
+        }
+
+        .notification p {
+            margin: 5px 0 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .notification-date {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .notification:hover {
+            background-color: #f5f5f5;
+        }
+
+      
+    </style>
+
+
+
+
+    <div class="notification-container">
+        {% for i in q1 %}
+        <div class="notification">
+            <div class="notification-icon">&#x1F4E2;</div> 
+            <div class="notification-content">
+                <h5>{{ i.notification_text }}</h5>
+                <p>{{ i.date_sent }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+<br><br><br><br>
+<br><br><br>
+<br><br><br>
+<br><br><br>
+<br><br><br>
+<br><br><br>
+
+    {% include 'public_pages/footer.html' %}
+
+
+

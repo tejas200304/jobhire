@@ -1,0 +1,78 @@
+
+{% include 'admin_pages/admin_header.html' %}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        table {
+            width: 60%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        a.reply-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            text-decoration: none;
+            color: white;
+            background-color: #007bff;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+    </style>
+
+    <br><br><br><br>
+
+    <table border="" align="center">
+        <tr>
+            <th>User</th>
+            <th>Complaint</th>
+            <th>Reply</th>
+        </tr>
+
+        {% for i in q1 %}
+            <tr>
+                <td>{{ i.user.first_name }} {{ i.user.last_name }}</td>
+                <td>{{ i.complaint_text }}</td>
+                <td>
+                    {% if i.status == 'Pending' %}
+                        <a href="admin_reply/{{ i.id }}" class="reply-btn">Reply</a>
+                    {% else %}
+                        {{ i.reply }}
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+<br><br>
+    {% include 'public_pages/footer.html' %}
+

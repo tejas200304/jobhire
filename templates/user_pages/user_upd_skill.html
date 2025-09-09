@@ -1,0 +1,71 @@
+{%include 'user_pages/user_header.html'%}
+<br><br><br>
+<form action="" method="post">
+    {%csrf_token%}
+    
+    <h4 style="text-align: center;">Add Your Skills</h4>
+    <br><br>
+    <table border="" align="center"  style="width:30%">
+        <tr >
+            <th> Skill</th>
+           <td> <select name="skill" id="skillSelect" >
+            <option value="" selected disabled>Select Skill</option>
+                {%for i in q1%}
+                <option value="{{i.id}}">{{i.skill_name}}</option>
+                {%endfor%}
+                  <option value="other">Other</option> 
+
+                  <tr id="otherSkillRow" style="display:none;">
+                    <th>Other Skill</th>
+                    <td>
+                        <input type="text" name="other_skill" id="otherSkillInput">
+                    </td>
+                </tr>
+            </select>
+            </td>
+            
+
+        </tr>
+
+    <tr>
+        <td colspan="2" align="center"><input type="submit" name="sub" id="" value="Add Skill" class="btn-info"></td>
+    </tr>
+
+
+    </table>
+
+
+</form>
+<br><br><br><br>
+<table align="center" border=""  style="width:30%">
+    <tr>
+        <th>Skills</th>
+        <th>Remove</th>
+    </tr>
+    {% for i in q3%}
+    <tr>
+        <td>{{i.skill.skill_name}}</td>
+        <td><a href="del_skl/{{i.id}}" class=" btn btn-danger">Remove</a></td>
+
+    </tr>
+    {%endfor%}
+
+
+</table>
+    
+
+<script>
+    // Show/hide 'Other Skill' input based on selection
+    document.getElementById('skillSelect').addEventListener('change', function () {
+        var otherSkillRow = document.getElementById('otherSkillRow');
+        var otherSkillInput = document.getElementById('otherSkillInput');
+        if (this.value === 'other') {
+            otherSkillRow.style.display = 'table-row';
+            otherSkillInput.required = true;
+        } else {
+            otherSkillRow.style.display = 'none';
+            otherSkillInput.required = false;
+        }
+    });
+</script>
+{%include 'public_pages/footer.html'%}

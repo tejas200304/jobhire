@@ -1,0 +1,102 @@
+
+
+
+{% include 'admin_pages/admin_header.html' %}
+<style type="text/css">
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f8f9fa;
+        margin: 0;
+        padding: 0;
+    }
+
+    .cards-container {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        margin: 30px;
+        
+    }
+    .card:hover {
+        transform: scale(1.1);
+        transition: transform 0.3s ease;}
+
+    .card {
+        
+        
+        border: 5px solid white;
+        padding: 15px;
+        margin: 10px;
+        width: 350px;
+        text-align: center;
+        background-color: #fff;
+        border-radius: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .card img {
+        width: 150px;
+        
+        height: 150px;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border-radius: 5px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .card h4 {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 10px;
+    }
+
+    .card h5 {
+        font-size: 16px;
+        color: #e44d26;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+
+    .card a:hover {
+        background-color:skyblue;
+    }
+</style>
+<br><br>
+<div class="cards-container">
+    {% for i in q1 %}
+    <div class="card">
+        <img src="{{ i.image.url }}" alt="{{ i.product_name }}">
+        <h2>{{ i.company_name }}</h2><br>
+        <h4>Website:<br><a href="{{i.website}}">{{i.website}}</a></h4><br>
+        <h4>Location:{{i.city}}, {{i.state}}, {{i.district}}</h4><br>
+        <h4>Contact: {{i.email}}, {{i.phone}}<br></h4>
+        <h4>Address: {{i.street}}, {{i.pincode}}</h4>
+
+      
+        
+        <p>Status:{{ i.status }}</p>
+        
+        {% if  i.status == 'pending'  %}
+
+        <a href="/cmpny_accept/{{i.id}}" class="btn btn-info">Accept</a><br>
+        <a href="/cmpny_reject/{{i.id}}" class="btn btn-danger">Reject</a>
+    {% elif i.status == 'Approved' %}
+        <a href="/cmpny_reject/{{i.id}}" class="btn btn-danger">Reject</a>
+    {% else %}
+        <a href="/cmpny_accept/{{i.id}}" class="btn btn-info">Accept</a>
+    {% endif %}
+
+
+           
+
+
+</div>
+{% endfor %}
+
+{% include 'public_pages/footer.html' %} 

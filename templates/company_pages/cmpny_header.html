@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>JobHiring</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+
+
+
+    <script type = "text/javascript" >
+        function preventBack(){window.history.forward();}
+         setTimeout("preventBack()", 0);
+         window.onunload=function(){null};
+     </script>
+
+    <!-- Favicon -->
+    <link href="/static/assets/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax//static/assets/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- /static/assets/libraries Stylesheet -->
+    <link href="/static/assets/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="/static/assets/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/assets/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="/static/assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+       <!-- Spinner Start -->
+       <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+
+
+
+
+            <!-- Navbar Start -->
+            <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+                <a href="index.html" class="navbar-brand d-flex align-items-center text-center py-0 px-4 px-lg-5">
+                    <h1 class="m-0 text-primary">JobHiring</h1>
+                </a>
+                <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto p-4 p-lg-0">
+                        <a href="/cmpny_home" class="nav-item nav-link active">Home</a>
+                        <a href="/cmp_change_psw" class="nav-item nav-link active">Change Password</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu rounded-0 m-0">
+                                <a href="/cmpny_mng_vac" class="dropdown-item">Manage Vacancy</a>
+                                <a href="/cmpny_update_application_status" class="dropdown-item">Application Status</a>
+                                <a href="/cmpny_selection" class="dropdown-item">Selection</a>
+                            </div>
+                        </div>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Views</a>
+                            <div class="dropdown-menu rounded-0 m-0">
+                                <a href="/cmpny_view_notification" class="dropdown-item">View Notifications</a>
+                                <a href="/cmpny_view_request" class="dropdown-item">View Request</a>
+                                
+    
+                            </div>
+                        </div>
+                          <a href="/logout" class="nav-item nav-link">Logout</a>
+    
+                       
+                        {% comment %} <a href="/login" class="nav-item nav-link">Contact</a> {% endcomment %}
+                    </div>
+                    {% comment %} <a href="" class="btn btn-primary rounded-0 py-4 px-lg-5 d-none d-lg-block">Post A Job<i class="fa fa-arrow-right ms-3"></i></a> {% endcomment %}
+                </div>
+            </nav>
+            <!-- Navbar End -->
+
+
+  
+
+
+      
+
+
+        
+
+
+
+
+
+
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="/cmpny_home">Home</a>
+    <a href="/cmpny_mng_vac">Manage Vacancy</a>
+    <a href="/cmpny_view_request">View Request</a>
+    <!-- <a href="/cmpny_view_vdo">View Profile</a>  not here-->
+    <a href="/cmpny_update_application_status">Application Status</a>
+    <!-- <a href="/cmpny_set_date">Set Date For Interview</a> -->
+    <a href="/cmpny_selection">Selection</a>
+    <a href="/login">Logout</a> {% endcomment %}

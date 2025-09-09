@@ -1,0 +1,81 @@
+
+{% include 'admin_pages/admin_header.html' %}
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      background-color: #fff;
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #333;
+      color: white;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+
+
+  <br><br><br>
+
+  <table align="center" border="1">
+    <tr>
+      <th>Company</th>
+      <th>Job Title</th>
+      <th>Job Description</th>
+      <th>Required Skills</th>
+      <th>Required Experience</th>
+      <th>Salary</th>
+      <th>Date Posted</th>
+    </tr>
+
+    {% for i in q1 %}
+      <tr>
+        <td>{{ i.company.company_name }}</td>
+        <td>{{ i.job_title }}</td>
+        <td>{{ i.job_description }}</td>
+        <td>{{ i.required_skill }}</td>
+        <td>{{ i.required_exp }}</td>
+        <td>{{ i.salary }}</td>
+        <td>{{ i.date_posted }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  {% include 'public_pages/footer.html' %}
+
+</body>
+</html>

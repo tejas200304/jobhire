@@ -1,0 +1,187 @@
+
+{% include 'company_pages/cmpny_header.html' %}
+<style>
+    body {
+        background: url('static/assets/img/111.jpg');
+        background-repeat: no-repeat;
+        background-size: contain;
+    }
+
+    .table {
+        width: 20%; /* Increase width to 80% */
+        height: 20%; /* Increase height to 400px */
+        margin: 20px auto;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border: 1px solid #000;
+        padding: 12px; /* Increase padding */
+        text-align: left;
+        background: linear-gradient(to bottom, #f2f2f2, #c0c0c0);
+        color: #000;
+        font-size: 18px;
+    }
+
+    th {
+        background-color: #f2f2f2;
+        color: #000;
+    }
+
+    select, input[type='submit'] {
+        width: calc(100% - 16px);
+        padding: 8px; /* Adjust padding */
+        margin: 8px 0; /* Adjust margin */
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+        .cards-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px;
+            border-radius: 10px;
+        }
+
+        .card {
+            border: 1px solid #f0f0f0;
+            padding: 15px;
+            margin: 10px;
+            width: 350px;
+           
+            text-align: center;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .card h5 {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .card a {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .card a:hover {
+            background-color: #0056b3;
+        }
+    
+
+   
+   
+
+    tr:hover {
+        background-color: #f5f5f5;
+    }
+  
+
+
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+
+    a {
+        text-decoration: none;
+        color: #007bff;
+    }
+
+  
+
+
+</style>
+  
+
+    <br><br><br><br>
+    <center><h4>PROFILE OF CANDIDATE</h4></center><br><br>
+
+    <table align="center" border="">
+        <tr>
+            <th>Name</th>
+         
+            <th>State</th>
+            <th>District</th>
+            <th>Address</th>
+           
+            <th>Email</th>
+            <th>Phone</th>
+            
+          
+            <th>DOB</th>
+            <th>Gender</th>
+            <th>Video Resume</th>
+        </tr>
+        {% for i in q1 %}
+        <tr>
+            <td>{{ i.first_name }} {{ i.last_name }}</td>
+           
+            <td>{{ i.state }}</td>
+            <td>{{ i.district }}</td>
+            <td>{{ i.address }},{{ i.pincode }},{{ i.city }},{{ i.street }}</td>
+          
+            <td>{{ i.email }}</td>
+            <td>{{ i.phone }}</td>
+           
+         
+            <td>{{ i.dob }}</td>
+            <td>{{ i.gender }}</td>
+            <td><a href="/cmpny_view_video_resume/{{i.id}}" class="btn btn-success">Video Resume</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br><br>
+
+    <div class="cards-container">
+
+        <div class="card"><br><br>
+            <h2 style="color: blue;">Skills</h2><br><br>
+            {% for i in q3 %}
+                <h5>{{ i.skill.skill_name }}</h5>
+                {% if not forloop.last %}<hr>{% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="card"><br><br>
+            <h2 style="color: blue;">Experiences</h2><br><br>
+            {% for i in q4 %}
+                <h5>Company Name: {{ i.company_name }}</h5>
+                <h5>Job Title: {{ i.job_title }}</h5>
+                <h5>Duration: {{ i.duration }}</h5>
+                {% if not forloop.last %}<hr>{% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="card"><br><br>
+            <h2 style="color: blue;">Qualification</h2><br><br>
+            {% for i in q5 %}
+                <h5>Education: {{ i.education }}</h5>
+                <h5>Field Of Study: {{ i.field_of_study }}</h5>
+                <h5>Institution: {{ i.institution }}</h5>
+                <h5>Graduation Year: {{ i.graduation_year }}</h5>
+                {% if not forloop.last %}<hr>{% endif %}
+            {% endfor %}
+        </div>
+
+    </div>
+
+    {% include 'public_pages/footer.html' %}

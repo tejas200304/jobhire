@@ -1,0 +1,137 @@
+{% include 'admin_pages/admin_header.html' %}
+
+<style type="text/css">
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f8f9fa;
+        margin: 0;
+        padding: 0;
+    }
+
+    form {
+        width: 50%;
+        margin: 30px auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+        width: 100%;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #343a40;
+        color: #fff;
+        margin-left: 30%;
+    }
+
+    td {
+        background-color: #f8f9fa;
+    }
+
+    textarea {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        resize: vertical;
+    }
+
+    input[type="submit"] {
+        background-color: #007bff;
+        color: #fff;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #0056b3;
+    }
+
+    .center-button {
+        text-align: center;
+    }
+</style>
+
+<form action="" method="post">
+    {% csrf_token %}
+    <table align="center" border="">
+        <tr>
+            <th>Notification:</th>
+            <td><textarea name="noti" id="" cols="30" rows="10" required></textarea></td>
+        </tr>
+       
+        <tr>
+            <td colspan="2" class="center-button"><input type="submit" name="sub" id="" value="Send"></td>
+        </tr>
+    </table>
+</form>
+<script>
+    $(function() {
+        $("textarea[name='noti']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+            if ($(this).val().trim() === '') {
+                $(this).val('');
+            }
+        });
+
+        $("input[name='lname']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+            if ($(this).val().trim() === '') {
+                $(this).val('');
+            }
+        });
+
+        $("input[name='street'], input[name='city'], input[name='state']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+            if ($(this).val().trim() === '') {
+                $(this).val('');
+            }
+        });
+
+        $("input[name='phn']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^0-9]/g, ''));
+        });
+
+        $("input[name='pin']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^0-9]/g, ''));
+        });
+
+        $("input[name='email']").on('input', function(e) {
+            var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{1,}/.test(this.value);
+            if (!re) {
+                $('#eerror').show();
+            } else {
+                $('#eerror').hide();
+            }
+        });
+
+        $("input[name='psw']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^0-9A-Za-z@/. ]/g, ''));
+        });
+    });
+
+    var check = function() {
+        if (document.getElementById('password').value == document.getElementById('confirm_password').value) {
+            document.getElementById('message').style.color = 'green';
+            document.getElementById('message').innerHTML = 'matching';
+        } else {
+            document.getElementById('message').style.color = 'red';
+            document.getElementById('message').innerHTML = 'not matching';
+        }
+    }
+</script>
+
+
+{% include 'public_pages/footer.html' %}
